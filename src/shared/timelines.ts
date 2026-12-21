@@ -89,6 +89,32 @@ const MCU_ENTRIES: Record<string, TimelineEntry> = {
 const pick = (ids: string[]): TimelineEntry[] => ids.map((id) => MCU_ENTRIES[id]);
 
 /**
+ * X-MEN 全作品データ（実写映画14作品＋アニメ・ドラマ4作品）
+ */
+const XMEN_ENTRIES: Record<string, TimelineEntry> = {
+  'xmen-fc': { id: 'xmen-fc', title: 'X-MEN：ファースト・ジェネレーション', releaseYear: 2011, year: '1962', phase: '新時間軸 / 過去編', type: 'movie', searchQuery: 'ファースト・ジェネレーション' },
+  'xmen-dofp': { id: 'xmen-dofp', title: 'X-MEN：フューチャー＆パスト', releaseYear: 2014, year: '1973 / 2023', phase: '時間軸分岐', type: 'movie', searchQuery: 'フューチャー＆パスト' },
+  'xmen-origins': { id: 'xmen-origins', title: 'ウルヴァリン：X-MEN ZERO', releaseYear: 2009, year: '1979', phase: '旧時間軸', type: 'movie', searchQuery: 'X-MEN ZERO' },
+  'xmen-apoc': { id: 'xmen-apoc', title: 'X-MEN：アポカリプス', releaseYear: 2016, year: '1983', phase: '新時間軸', type: 'movie', searchQuery: 'アポカリプス' },
+  'xmen-dp': { id: 'xmen-dp', title: 'X-MEN：ダーク・フェニックス', releaseYear: 2019, year: '1992', phase: '新時間軸', type: 'movie', searchQuery: 'ダーク・フェニックス' },
+  'xmen-1': { id: 'xmen-1', title: 'X-メン', releaseYear: 2000, year: '2000', phase: '旧時間軸', type: 'movie', searchQuery: 'X-メン' },
+  'xmen-2': { id: 'xmen-2', title: 'X-MEN2', releaseYear: 2003, year: '2003', phase: '旧時間軸', type: 'movie', searchQuery: 'X-MEN2' },
+  'xmen-3': { id: 'xmen-3', title: 'X-MEN：ファイナル ディシジョン', releaseYear: 2006, year: '2006', phase: '旧時間軸', type: 'movie', searchQuery: 'ファイナル ディシジョン' },
+  'xmen-wolv': { id: 'xmen-wolv', title: 'ウルヴァリン：SAMURAI', releaseYear: 2013, year: '2013', phase: '旧時間軸', type: 'movie', searchQuery: 'ウルヴァリン SAMURAI' },
+  'xmen-deadpool1': { id: 'xmen-deadpool1', title: 'デッドプール', releaseYear: 2016, year: '2016', phase: 'デッドプール', type: 'movie', searchQuery: 'デッドプール' },
+  'xmen-deadpool2': { id: 'xmen-deadpool2', title: 'デッドプール2', releaseYear: 2018, year: '2018', phase: 'デッドプール', type: 'movie', searchQuery: 'デッドプール2' },
+  'xmen-nm': { id: 'xmen-nm', title: 'ニュー・ミュータント', releaseYear: 2020, year: '2020頃', phase: '新時間軸', type: 'movie', searchQuery: 'ニュー・ミュータント' },
+  'xmen-dpw': { id: 'xmen-dpw', title: 'デッドプール＆ウルヴァリン', releaseYear: 2024, year: '2024 / マルチバース', phase: 'デッドプール', type: 'movie', searchQuery: 'デッドプール ウルヴァリン' },
+  'xmen-logan': { id: 'xmen-logan', title: 'LOGAN／ローガン', releaseYear: 2017, year: '2029', phase: '未来編', type: 'movie', searchQuery: 'LOGAN ローガン' },
+  'xmen-tas': { id: 'xmen-tas', title: 'X-MEN（アニメシリーズ）', releaseYear: 1992, year: '1990年代', phase: 'アニメ・ドラマ', type: 'series', searchQuery: 'X-MEN アニメ' },
+  'xmen-97': { id: 'xmen-97', title: "X-MEN '97", releaseYear: 2024, year: '1997', phase: 'アニメ・ドラマ', type: 'series', searchQuery: "X-MEN '97" },
+  'xmen-gifted': { id: 'xmen-gifted', title: 'ギフテッド 新世代X-MEN誕生', releaseYear: 2017, year: '2017-19', phase: 'アニメ・ドラマ', type: 'series', searchQuery: 'ギフテッド' },
+  'xmen-legion': { id: 'xmen-legion', title: 'レギオン', releaseYear: 2017, year: '別時間軸', phase: 'アニメ・ドラマ', type: 'series', searchQuery: 'レギオン' },
+};
+
+const pickXmen = (ids: string[]): TimelineEntry[] => ids.map((id) => XMEN_ENTRIES[id]);
+
+/**
  * プリセットのタイムライン視聴順リスト
  */
 export const PRESET_TIMELINES: TimelineDefinition[] = [
@@ -271,5 +297,57 @@ export const PRESET_TIMELINES: TimelineDefinition[] = [
       { id: 'sw-ep8', title: 'エピソード8／最後のジェダイ', releaseYear: 2017, year: '34 ABY', phase: 'Sequel', type: 'movie', searchQuery: '最後のジェダイ' },
       { id: 'sw-ep9', title: 'エピソード9／スカイウォーカーの夜明け', releaseYear: 2019, year: '35 ABY', phase: 'Sequel', type: 'movie', searchQuery: 'スカイウォーカーの夜明け' },
     ],
+  },
+  {
+    id: 'xmen-timeline',
+    name: 'X-MEN 時系列順（映画＋ドラマ・アニメ）',
+    description: '旧時間軸・新時間軸・デッドプール・関連シリーズを劇中時系列順に収録',
+    progressGroupId: 'xmen-timeline',
+    entries: pickXmen([
+      'xmen-fc',
+      'xmen-dofp',
+      'xmen-origins',
+      'xmen-apoc',
+      'xmen-dp',
+      'xmen-tas',
+      'xmen-97',
+      'xmen-1',
+      'xmen-2',
+      'xmen-3',
+      'xmen-wolv',
+      'xmen-deadpool1',
+      'xmen-gifted',
+      'xmen-legion',
+      'xmen-deadpool2',
+      'xmen-nm',
+      'xmen-dpw',
+      'xmen-logan',
+    ]),
+  },
+  {
+    id: 'xmen-release-order',
+    name: 'X-MEN 公開順（映画＋ドラマ・アニメ）',
+    description: 'アニメ版(1992)・実写1作目(2000)から公開・配信順に収録（時系列順とチェック共有）',
+    progressGroupId: 'xmen-timeline',
+    entries: pickXmen([
+      'xmen-tas',
+      'xmen-1',
+      'xmen-2',
+      'xmen-3',
+      'xmen-origins',
+      'xmen-fc',
+      'xmen-wolv',
+      'xmen-dofp',
+      'xmen-deadpool1',
+      'xmen-apoc',
+      'xmen-legion',
+      'xmen-logan',
+      'xmen-gifted',
+      'xmen-deadpool2',
+      'xmen-dp',
+      'xmen-nm',
+      'xmen-97',
+      'xmen-dpw',
+    ]),
   },
 ];

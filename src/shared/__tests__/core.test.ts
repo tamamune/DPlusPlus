@@ -127,6 +127,16 @@ describe('PRESET_TIMELINES データ整合性', () => {
     const seriesCount = mcuRelease?.entries.filter((e) => e.type === 'series').length ?? 0;
     expect(seriesCount).toBeGreaterThanOrEqual(15);
   });
+
+  it('X-MEN 時系列順と公開順の両方が存在し、映画とシリーズを含み進捗グループを共有する', () => {
+    const xmenChrono = PRESET_TIMELINES.find((t) => t.id === 'xmen-timeline');
+    const xmenRelease = PRESET_TIMELINES.find((t) => t.id === 'xmen-release-order');
+    expect(xmenChrono).toBeDefined();
+    expect(xmenRelease).toBeDefined();
+    expect(xmenChrono?.progressGroupId).toBe(xmenRelease?.progressGroupId);
+    expect(xmenChrono?.entries.some((e) => e.type === 'movie')).toBe(true);
+    expect(xmenChrono?.entries.some((e) => e.type === 'series')).toBe(true);
+  });
 });
 
 describe('watchlistRemover ヘルパー', () => {
