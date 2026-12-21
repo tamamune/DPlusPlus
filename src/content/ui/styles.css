@@ -1,0 +1,61 @@
+/* D+ Plus ページ側スタイル（機能ON時のみ html クラス経由で適用） */
+
+/* 一時停止時の暗転・オーバーレイ非表示 */
+html.dplus-hide-pause-overlay [data-testid="hud-layer"],
+html.dplus-hide-pause-overlay [data-testid="controls-overlay"],
+html.dplus-hide-pause-overlay [class*="btm-media-overlays-container"] {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+html.dplus-hide-pause-overlay [data-testid="hud-layer"]:hover,
+html.dplus-hide-pause-overlay [data-testid="controls-overlay"]:hover,
+html.dplus-hide-pause-overlay [class*="btm-media-overlays-container"]:hover {
+  opacity: 1 !important;
+}
+
+/* ネタバレ防止ぼかしフィルター */
+html.dplus-spoiler-blur [data-dplus-episode="true"] img,
+html.dplus-spoiler-blur [data-dplus-episode="true"] p {
+  filter: blur(10px) !important;
+  transition: filter 0.2s ease !important;
+}
+
+html.dplus-spoiler-blur [data-dplus-episode="true"]:hover img,
+html.dplus-spoiler-blur [data-dplus-episode="true"]:hover p {
+  filter: blur(0px) !important;
+}
+
+/* 視聴済みアイテムの非表示 / グレーアウト */
+html.dplus-hide-watched [data-dplus-watched="true"] {
+  opacity: 0.28 !important;
+  filter: grayscale(0.9) !important;
+  transition: opacity 0.2s ease !important;
+}
+
+html.dplus-hide-watched [data-dplus-watched="true"]:hover {
+  opacity: 0.9 !important;
+  filter: grayscale(0) !important;
+}
+
+/* ブラックリスト登録作品（「続けて観る」整理） */
+[data-dplus-hidden="true"] {
+  display: none !important;
+}
+
+/* 字幕スタイルプリセット */
+html.dplus-subtitle-large video::cue {
+  font-size: 1.45em !important;
+  line-height: 1.35 !important;
+}
+
+html.dplus-subtitle-transparent video::cue {
+  background-color: transparent !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95) !important;
+}
+
+html.dplus-subtitle-highContrast video::cue {
+  color: #ffe866 !important;
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  font-weight: 700 !important;
+}
