@@ -137,6 +137,41 @@ describe('PRESET_TIMELINES データ整合性', () => {
     expect(xmenChrono?.entries.some((e) => e.type === 'movie')).toBe(true);
     expect(xmenChrono?.entries.some((e) => e.type === 'series')).toBe(true);
   });
+
+  it('エージェント・オブ・シールドとMCU主要4映画・カーターの連動順序が正しい', () => {
+    const aosMcu = PRESET_TIMELINES.find((t) => t.id === 'aos-mcu-timeline');
+    const mcuChrono = PRESET_TIMELINES.find((t) => t.id === 'mcu-timeline');
+    const mcuRelease = PRESET_TIMELINES.find((t) => t.id === 'mcu-release-order');
+    expect(aosMcu).toBeDefined();
+    expect(mcuChrono).toBeDefined();
+    expect(mcuRelease).toBeDefined();
+    expect(aosMcu?.progressGroupId).toBe('mcu-timeline');
+
+    const indexOfId = (tl: typeof aosMcu, id: string) =>
+      tl!.entries.findIndex((e) => e.id === id);
+
+    // 主要4映画が正しい話数区分の間に配置されていること
+    for (const tl of [aosMcu, mcuChrono, mcuRelease]) {
+      expect(indexOfId(tl, 'aos-s1-2')).toBeGreaterThan(-1);
+      expect(indexOfId(tl, 'aos-s1-2')).toBeLessThan(indexOfId(tl, 'cap2'));
+      expect(indexOfId(tl, 'cap2')).toBeLessThan(indexOfId(tl, 'aos-s1-3'));
+
+      expect(indexOfId(tl, 'aos-s2-2')).toBeLessThan(indexOfId(tl, 'av2'));
+      expect(indexOfId(tl, 'av2')).toBeLessThan(indexOfId(tl, 'aos-s2-3'));
+
+      expect(indexOfId(tl, 'aos-s3-2')).toBeLessThan(indexOfId(tl, 'cap3'));
+      expect(indexOfId(tl, 'cap3')).toBeLessThan(indexOfId(tl, 'aos-s3-3'));
+
+      expect(indexOfId(tl, 'aos-s5-1')).toBeLessThan(indexOfId(tl, 'av3'));
+      expect(indexOfId(tl, 'av3')).toBeLessThan(indexOfId(tl, 'aos-s5-2'));
+    }
+
+    // aos-mcu-timeline でエージェント・カーターS1/S2が放送順の位置に配置されていること
+    expect(indexOfId(aosMcu, 'aos-s2-1')).toBeLessThan(indexOfId(aosMcu, 'ac-s1'));
+    expect(indexOfId(aosMcu, 'ac-s1')).toBeLessThan(indexOfId(aosMcu, 'aos-s2-2'));
+    expect(indexOfId(aosMcu, 'aos-s3-1')).toBeLessThan(indexOfId(aosMcu, 'ac-s2'));
+    expect(indexOfId(aosMcu, 'ac-s2')).toBeLessThan(indexOfId(aosMcu, 'aos-s3-2'));
+  });
 });
 
 describe('watchlistRemover ヘルパー', () => {

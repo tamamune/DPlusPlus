@@ -105,6 +105,7 @@ export interface TimelineEntry {
   phase: string;
   type: 'movie' | 'series' | 'special';
   searchQuery: string;
+  note?: string; // 連動ポイントや視聴タイミングの補足メモ
 }
 
 export interface TimelineDefinition {
@@ -156,7 +157,8 @@ export type RuntimeMessage =
       };
     }
   | { type: 'SEARCH_DISNEY_PLUS'; payload: { query: string } }
-  | { type: 'EXECUTE_SEARCH'; payload: { query: string } };
+  | { type: 'EXECUTE_SEARCH'; payload: { query: string } }
+  | { type: 'MEDIA_ITEMS_UPDATED' };
 
 export interface RuntimeResponse<T = unknown> {
   ok: boolean;

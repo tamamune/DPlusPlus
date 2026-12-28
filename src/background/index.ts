@@ -236,6 +236,10 @@ async function handleMessage(
 
       case 'UPSERT_MEDIA_ITEM': {
         const saved = await upsertMediaItem(message.payload);
+        // サイドパネル側へマイリスト更新を通知（閉じている場合の未処理エラーを抑制）
+        chrome.runtime
+          .sendMessage({ type: 'MEDIA_ITEMS_UPDATED' } satisfies RuntimeMessage)
+          .catch(() => undefined);
         return { ok: true, data: saved };
       }
 
@@ -246,6 +250,14 @@ async function handleMessage(
 
       case 'DELETE_MEDIA_ITEM': {
         await deleteMediaItem(message.payload.id);
+        // サイドパネル側へマイリスト更新を通知（閉じている場合の未処理エラーを抑制）
+        chrome.runtime
+          .sendMessage({ type: 'MEDIA_ITEMS_UPDATED' } satisfies RuntimeMessage)
+          .catch(() => undefined);
+        return { ok: true };
+      }
+
+      case 'MEDIA_ITEMS_UPDATED': {
         return { ok: true };
       }
 

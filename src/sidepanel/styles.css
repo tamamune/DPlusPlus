@@ -364,3 +364,10 @@ body,
   font-size: 10.5px;
   color: #8fa6cc;
 }
+
+.sp-tl-note {
+  font-size: 10.5px;
+  color: #9db4d8;
+  margin-top: 4px;
+  line-height: 1.4;
+}

@@ -96,6 +96,11 @@ export const App: React.FC = () => {
     window.setTimeout(() => setNotice(null), 2600);
   }, []);
 
+  const refreshMediaItems = useCallback(async () => {
+    const items = await getAllMediaItems();
+    setMediaItems(items);
+  }, []);
+
   const refreshAll = useCallback(async () => {
     const [items, bms, logs, bl, tlMap] = await Promise.all([
       getAllMediaItems(),
@@ -117,6 +122,42 @@ export const App: React.FC = () => {
     const unsub = subscribeSettings(setSettings);
     return unsub;
   }, [refreshAll]);
+
+  // マイリストタブ表示時（切替時）に最新データを再読込
+  useEffect(() => {
+    if (activeTab === 'mylist') {
+      void refreshMediaItems();
+    }
+  }, [activeTab, refreshMediaItems]);
+
+  // マイリスト表示中の再表示・フォーカス復帰時に最新データを再読込
+  useEffect(() => {
+    if (activeTab !== 'mylist') return;
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshMediaItems();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+    };
+  }, [activeTab, refreshMediaItems]);
+
+  // バックグラウンドからのマイリスト更新通知を受信して即時反映
+  useEffect(() => {
+    const handleMessage = (message: RuntimeMessage) => {
+      if (message?.type === 'MEDIA_ITEMS_UPDATED') {
+        void refreshMediaItems();
+      }
+    };
+    chrome.runtime.onMessage.addListener(handleMessage);
+    return () => {
+      chrome.runtime.onMessage.removeListener(handleMessage);
+    };
+  }, [refreshMediaItems]);
 
   useEffect(() => {
     void getTimelineProgressMap(progressKey).then(setTimelineProgress);
@@ -299,7 +340,13 @@ export const App: React.FC = () => {
           <button
             type="button"
             className={`sp-tab ${activeTab === 'mylist' ? 'active' : ''}`}
-            onClick={() => setActiveTab('mylist')}
+            onClick={() => {
+              if (activeTab === 'mylist') {
+                void refreshMediaItems();
+              } else {
+                setActiveTab('mylist');
+              }
+            }}
           >
             <FolderHeart size={15} />
             マイリスト
@@ -699,6 +746,7 @@ export const App: React.FC = () => {
                         </span>
                         <span className="sp-tl-era">劇中: {entry.year}</span>
                       </div>
+                      {entry.note && <div className="sp-tl-note">{entry.note}</div>}
                     </div>
                     <button
                       type="button"
